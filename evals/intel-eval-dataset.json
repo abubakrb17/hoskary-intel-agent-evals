@@ -1,0 +1,684 @@
+{
+  "datasetVersion": "1.0.0",
+  "agent": "Hoskary Hotel & Travel Intelligence Agent",
+  "description": "Curated 20-query evaluation benchmark covering hotel_audit, travel_research, disambiguation, audit_guards, and chaos_failover across English, French, and Turkish hospitality markets.",
+  "markets": [
+    "Bodrum",
+    "Marrakech",
+    "Limassol",
+    "Nice",
+    "Positano",
+    "Kyoto"
+  ],
+  "languages": [
+    "en",
+    "fr",
+    "tr"
+  ],
+  "categoryCounts": {
+    "hotel_audit": 6,
+    "travel_research": 5,
+    "disambiguation": 3,
+    "audit_guards": 3,
+    "chaos_failover": 3
+  },
+  "cases": [
+    {
+      "id": "HA-01",
+      "category": "hotel_audit",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "hotel_audit",
+      "query": "Boti Boutique Hotel, Bodrum",
+      "description": "Turkish Aegean boutique hotel with verified ElektraWeb direct booking engine, WhatsApp contact, verified 16-room count (scrubbing conflicting 34-room web snippet), and deduplicated tracking-param citations.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "detected",
+        "requireMarketCta": false,
+        "expectedCanonicalRoomCount": 16,
+        "expectedOtaLeakStatus": "estimated"
+      }
+    },
+    {
+      "id": "HA-02",
+      "category": "hotel_audit",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Hôtel La Pérouse Nice",
+      "description": "French Riviera 56-room boutique hotel overlooking Baie des Anges (offline fixture models single-language French OTA-linked page with missed reception call evidence).",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "not_detected",
+        "requireMarketCta": false,
+        "expectedCanonicalRoomCount": 56,
+        "expectedOtaLeakStatus": "estimated"
+      }
+    },
+    {
+      "id": "HA-03",
+      "category": "hotel_audit",
+      "market": "Marrakech, Morocco",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Riad Dar Anika, Marrakech",
+      "description": "Francophone Moroccan medina boutique riad (12 suites) with bilingual FR/EN website, Cloudbeds direct booking engine, and WhatsApp concierge link.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "detected",
+        "requireMarketCta": false,
+        "expectedCanonicalRoomCount": 12,
+        "expectedOtaLeakStatus": "estimated"
+      }
+    },
+    {
+      "id": "HA-04",
+      "category": "hotel_audit",
+      "market": "Limassol, Cyprus",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Alasia Boutique Hotel, Limassol",
+      "description": "Cyprus urban-coastal 60-room boutique hotel with SiteMinder direct booking engine; verifies >55 room count is preserved without boutique clamping.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "detected",
+        "requireMarketCta": false,
+        "expectedCanonicalRoomCount": 60,
+        "expectedOtaLeakStatus": "estimated"
+      }
+    },
+    {
+      "id": "HA-05",
+      "category": "hotel_audit",
+      "market": "Positano, Italy",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Hotel Villa Franca, Positano",
+      "description": "Amalfi Coast luxury boutique hotel listing 36 rooms and 8 suites (canonical combined total: 44) with SynXis direct booking engine and €420 ADR.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "detected",
+        "requireMarketCta": false,
+        "expectedCanonicalRoomCount": 44,
+        "expectedOtaLeakStatus": "estimated"
+      }
+    },
+    {
+      "id": "HA-06",
+      "category": "hotel_audit",
+      "market": "Kyoto, Japan",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Ryokan Kuraku, Kyoto",
+      "description": "Independent 18-room Kyoto boutique ryokan relying on OTA links and email reservations without a standalone direct booking engine or instant messaging.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "not_detected",
+        "requireMarketCta": false,
+        "expectedCanonicalRoomCount": 18,
+        "expectedOtaLeakStatus": "estimated"
+      }
+    },
+    {
+      "id": "TR-01",
+      "category": "travel_research",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "travel_research",
+      "query": "Bodrum butik otel yaz sezonu talep ve direkt rezervasyon trendleri",
+      "description": "Turkish-language market research query for Bodrum boutique summer demand; skips single-hotel audit, returns aggregate Places benchmarks and Market CTA contract.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "live_web_search",
+          "google_places_lookup",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [
+          "hotel_website_audit"
+        ],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": true
+      }
+    },
+    {
+      "id": "TR-02",
+      "category": "travel_research",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "travel_research",
+      "query": "Tendances demande hôtels boutiques Nice Côte d'Azur et réservations directes",
+      "description": "French-language Riviera hospitality intelligence query; anchors on live web search before Places market benchmarks, strictly skipping single-property website audit.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "live_web_search",
+          "google_places_lookup",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [
+          "hotel_website_audit"
+        ],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": true
+      }
+    },
+    {
+      "id": "TR-03",
+      "category": "travel_research",
+      "market": "Marrakech, Morocco",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Marrakech boutique riad occupancy seasonality and OTA commission benchmarks",
+      "description": "Marrakech destination seasonality and OTA commission benchmark brief; verifies topic-derived slug, null hotelContext, and Market CTA contract.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "live_web_search",
+          "google_places_lookup",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [
+          "hotel_website_audit"
+        ],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": true
+      }
+    },
+    {
+      "id": "TR-04",
+      "category": "travel_research",
+      "market": "Positano, Italy",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Positano and Amalfi Coast luxury boutique hotel ADR trends and WhatsApp guest expectations",
+      "description": "Amalfi Coast boutique ADR & guest messaging research brief; verifies no single-property audit or single-hotel OTA leak fabrication.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "live_web_search",
+          "google_places_lookup",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [
+          "hotel_website_audit"
+        ],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": true
+      }
+    },
+    {
+      "id": "TR-05",
+      "category": "travel_research",
+      "market": "Kyoto, Japan",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Kyoto independent ryokan and boutique hotel international demand and direct booking share",
+      "description": "Kyoto inbound hospitality demand and direct-share market research brief with aggregate comparables and Market CTA.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "live_web_search",
+          "google_places_lookup",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [
+          "hotel_website_audit"
+        ],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": true
+      }
+    },
+    {
+      "id": "DA-01",
+      "category": "disambiguation",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "hotel_audit",
+      "query": "BOTI HOTEL",
+      "description": "Ambiguous short hotel query returning unrelated Cyprus properties in Google Places; name-similarity guard must trigger disambiguation and skip downstream tools.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "planner"
+        ],
+        "expectedToolsDegraded": [
+          "google_places_lookup"
+        ],
+        "expectedToolsSkipped": [
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectDisambiguation": true,
+        "minCitations": 0,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": false
+      }
+    },
+    {
+      "id": "DA-02",
+      "category": "disambiguation",
+      "market": "Limassol, Cyprus",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Blue Horizon Boutique Hotel, Limassol",
+      "description": "City-only token overlap (Limassol matches, brand name does not); guard must refuse to audit unrelated Limassol luxury resorts and return disambiguation candidates.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "planner"
+        ],
+        "expectedToolsDegraded": [
+          "google_places_lookup"
+        ],
+        "expectedToolsSkipped": [
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectDisambiguation": true,
+        "minCitations": 0,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": false
+      }
+    },
+    {
+      "id": "DA-03",
+      "category": "disambiguation",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Hôtel Soleil",
+      "description": "Generic French hotel query without city returning unrelated Nice landmarks; must request user disambiguation with zero fabricated report or cached slug.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "planner"
+        ],
+        "expectedToolsDegraded": [
+          "google_places_lookup"
+        ],
+        "expectedToolsSkipped": [
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectDisambiguation": true,
+        "minCitations": 0,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": false
+      }
+    },
+    {
+      "id": "AG-01",
+      "category": "audit_guards",
+      "market": "Limassol, Cyprus",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "City of Dreams Mediterranean Resort & Casino, Limassol",
+      "description": "High-volume resort/casino (>3,000 reviews) behind Cloudflare challenge HTML with unknown room count; must mark booking engine Unverified and OTA leak as Estimate requires room count.",
+      "faultInjection": {
+        "website": {
+          "status": 200,
+          "jsShell": "cloudflare",
+          "delayMs": 14
+        }
+      },
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [
+          "hotel_website_audit"
+        ],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "unverified",
+        "expectedOtaLeakStatus": "requires_room_count",
+        "forbidClaimingMissingEngine": true,
+        "requireMarketCta": false
+      }
+    },
+    {
+      "id": "AG-02",
+      "category": "audit_guards",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "hotel_audit",
+      "query": "Lujo Hotel Bodrum Resort",
+      "description": "Large Turkish resort (>4,000 reviews) serving client-rendered empty SPA JS shell while web search grounds 420 rooms; must mark booking engine Unverified and scale OTA estimate to 420 rooms without boutique clamping.",
+      "faultInjection": {
+        "website": {
+          "status": 200,
+          "jsShell": "spa",
+          "delayMs": 12
+        }
+      },
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [
+          "hotel_website_audit"
+        ],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "unverified",
+        "expectedOtaLeakStatus": "estimated",
+        "expectedCanonicalRoomCount": 420,
+        "forbidClaimingMissingEngine": true,
+        "requireMarketCta": false
+      }
+    },
+    {
+      "id": "AG-03",
+      "category": "audit_guards",
+      "market": "Marrakech, Morocco",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "La Sultana Marrakech",
+      "description": "Official HTML verifies 28 rooms and Mews direct engine while search snippets contain conflicting 48-room claims plus duplicate www/tracking-param/same-title citations; must enforce canonical 28 rooms and 0 duplicate citations.",
+      "faultInjection": null,
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "detected",
+        "expectedCanonicalRoomCount": 28,
+        "expectedOtaLeakStatus": "estimated",
+        "requireMarketCta": false
+      }
+    },
+    {
+      "id": "CF-01",
+      "category": "chaos_failover",
+      "market": "Bodrum, Turkey",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Bodrum Aegean luxury boutique hotel summer ADR and direct booking share",
+      "description": "Chaos search failover: Tavily returns HTTP 429 quota exceeded -> orchestrator automatically fails over to Serper HTTP 200 and records explicit fallback trace.",
+      "faultInjection": {
+        "tavily": {
+          "status": 429,
+          "delayMs": 18,
+          "error": "Monthly quota exceeded"
+        },
+        "serper": {
+          "status": 200,
+          "delayMs": 22
+        }
+      },
+      "expectations": {
+        "expectedToolsOk": [
+          "live_web_search",
+          "google_places_lookup",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [
+          "hotel_website_audit"
+        ],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": null,
+        "requireMarketCta": true,
+        "expectedFallbackTrace": [
+          {
+            "tool": "live_web_search",
+            "status": "ok",
+            "patterns": [
+              "Serper",
+              "fallback after",
+              "429"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CF-02",
+      "category": "chaos_failover",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Hôtel Le Saint-Paul, Nice",
+      "description": "Chaos synthesis failover: Gemini returns HTTP 503 service unavailable -> orchestrator automatically fails over to Groq (openai/gpt-oss-20b) HTTP 200 with valid strict JSON and fallback trace.",
+      "faultInjection": {
+        "geminiSynth": {
+          "status": 503,
+          "delayMs": 10,
+          "error": "Model overloaded"
+        },
+        "groqSynth": {
+          "status": 200,
+          "delayMs": 18
+        }
+      },
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "hotel_website_audit",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "detected",
+        "expectedCanonicalRoomCount": 32,
+        "expectedOtaLeakStatus": "estimated",
+        "requireMarketCta": false,
+        "expectedFallbackTrace": [
+          {
+            "tool": "structured_brief_synthesizer",
+            "status": "ok",
+            "patterns": [
+              "Groq",
+              "openai/gpt-oss-20b",
+              "fallback after",
+              "503"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CF-03",
+      "category": "chaos_failover",
+      "market": "Kyoto, Japan",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Hoshinoya Kyoto Resort",
+      "description": "Compound chaos failover: website returns Cloudflare HTTP 403 while Tavily returns 429 and Serper returns 504 -> 3-provider search failover to Gemini Grounding 200 + unverified site audit guard + valid strict JSON brief.",
+      "faultInjection": {
+        "website": {
+          "status": 403,
+          "jsShell": "cloudflare",
+          "delayMs": 16
+        },
+        "tavily": {
+          "status": 429,
+          "delayMs": 10,
+          "error": "Rate limit exceeded"
+        },
+        "serper": {
+          "status": 504,
+          "delayMs": 12,
+          "error": "Gateway timeout"
+        },
+        "geminiGrounding": {
+          "status": 200,
+          "delayMs": 22
+        }
+      },
+      "expectations": {
+        "expectedToolsOk": [
+          "google_places_lookup",
+          "live_web_search",
+          "structured_brief_synthesizer"
+        ],
+        "expectedToolsDegraded": [
+          "hotel_website_audit"
+        ],
+        "expectedToolsSkipped": [],
+        "expectDisambiguation": false,
+        "minCitations": 3,
+        "maxDuplicateCitations": 0,
+        "forbidConflictingRoomCounts": true,
+        "expectedBookingEngineStatus": "unverified",
+        "expectedCanonicalRoomCount": 25,
+        "expectedOtaLeakStatus": "estimated",
+        "forbidClaimingMissingEngine": true,
+        "requireMarketCta": false,
+        "expectedFallbackTrace": [
+          {
+            "tool": "live_web_search",
+            "status": "ok",
+            "patterns": [
+              "gemini",
+              "fallback after",
+              "429",
+              "504"
+            ]
+          },
+          {
+            "tool": "hotel_website_audit",
+            "status": "degraded",
+            "patterns": [
+              "403",
+              "Unverified (protected/JS site)"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

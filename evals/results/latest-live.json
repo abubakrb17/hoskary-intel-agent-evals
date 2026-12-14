@@ -1,0 +1,862 @@
+{
+  "datasetVersion": "1.0.0",
+  "agent": "Hoskary Hotel & Travel Intelligence Agent",
+  "mode": "live",
+  "target": "https://hoskary.com/api/intel/query",
+  "generatedAt": "2026-12-14T16:29:50.641Z",
+  "totalWallTimeMs": 79308,
+  "apiCostUsd": null,
+  "counts": {
+    "totalDatasetCases": 20,
+    "executed": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 15,
+    "failoverRecovered": 0,
+    "overallPassRate": 100
+  },
+  "metrics": {
+    "toolSelectionAccuracy": {
+      "rate": 100,
+      "passed": 5,
+      "total": 5,
+      "failoverRecovered": 0
+    },
+    "schemaPassRate": {
+      "rate": 100,
+      "passed": 5,
+      "total": 5
+    },
+    "citationIntegrityRate": {
+      "rate": 100,
+      "passed": 5,
+      "total": 5,
+      "httpsCount": 42,
+      "totalCitations": 42,
+      "httpsUpgradeRate": 100
+    },
+    "consistencyAndGuardRate": {
+      "rate": 100,
+      "passed": 5,
+      "total": 5
+    },
+    "failoverResilienceRate": {
+      "rate": null,
+      "passed": 0,
+      "total": 0,
+      "offlineVerified": true
+    },
+    "secretLeakageFree": {
+      "rate": 100,
+      "passed": 5,
+      "total": 5
+    },
+    "latency": {
+      "endToEnd": {
+        "count": 5,
+        "p50": 15150,
+        "p95": 19174,
+        "max": 19174,
+        "mean": 14255.6
+      },
+      "perTool": {
+        "google_places_lookup": {
+          "count": 5,
+          "p50": 562,
+          "p95": 972,
+          "max": 972,
+          "mean": 682,
+          "invocations": 5,
+          "skippedCount": 0
+        },
+        "live_web_search": {
+          "count": 5,
+          "p50": 3009,
+          "p95": 3583,
+          "max": 3583,
+          "mean": 2816.6,
+          "invocations": 5,
+          "skippedCount": 0
+        },
+        "hotel_website_audit": {
+          "count": 3,
+          "p50": 922,
+          "p95": 1112,
+          "max": 1112,
+          "mean": 727.67,
+          "invocations": 3,
+          "skippedCount": 2
+        },
+        "structured_brief_synthesizer": {
+          "count": 5,
+          "p50": 9558,
+          "p95": 14663,
+          "max": 14663,
+          "mean": 9814,
+          "invocations": 5,
+          "skippedCount": 0
+        }
+      }
+    }
+  },
+  "byCategory": {
+    "hotel_audit": {
+      "total": 6,
+      "executed": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 3,
+      "passRate": 100,
+      "offlineVerifiedOnly": false
+    },
+    "travel_research": {
+      "total": 5,
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 3,
+      "passRate": 100,
+      "offlineVerifiedOnly": false
+    },
+    "disambiguation": {
+      "total": 3,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3,
+      "passRate": null,
+      "offlineVerifiedOnly": false
+    },
+    "audit_guards": {
+      "total": 3,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3,
+      "passRate": null,
+      "offlineVerifiedOnly": false
+    },
+    "chaos_failover": {
+      "total": 3,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3,
+      "passRate": null,
+      "offlineVerifiedOnly": true
+    }
+  },
+  "cases": [
+    {
+      "id": "HA-01",
+      "category": "hotel_audit",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "hotel_audit",
+      "query": "Boti Boutique Hotel, Bodrum",
+      "status": "passed",
+      "recoveryStatus": null,
+      "failoverRecovered": false,
+      "durationMs": 7913,
+      "metrics": {
+        "toolSelection": {
+          "passed": true,
+          "failures": [],
+          "failoverRecovered": false,
+          "recoveryStatus": null
+        },
+        "schema": {
+          "passed": true,
+          "failures": []
+        },
+        "citations": {
+          "applicable": true,
+          "passed": true,
+          "citationCount": 8,
+          "httpsCount": 8,
+          "validUrlCount": 8,
+          "httpsUpgradeRate": 100,
+          "duplicateCount": 0,
+          "invalidUrlCount": 0,
+          "failures": []
+        },
+        "consistency": {
+          "passed": true,
+          "failures": [],
+          "detectedRoomCounts": [
+            16
+          ]
+        },
+        "failover": {
+          "applicable": false,
+          "passed": true,
+          "failures": []
+        },
+        "secretSafe": true
+      },
+      "failures": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "planner",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Planned 4-tool hotel audit for \"Boti Boutique Hotel, Bodrum\"."
+        },
+        {
+          "step": 2,
+          "tool": "google_places_lookup",
+          "status": "ok",
+          "durationMs": 901,
+          "summary": "Matched \"BOTİ BUTİK HOTEL\" (4.6★, 544 reviews) with official website (93% name match)."
+        },
+        {
+          "step": 3,
+          "tool": "live_web_search",
+          "status": "ok",
+          "durationMs": 3038,
+          "summary": "Retrieved 6 live web citations via Tavily (tavily-basic)."
+        },
+        {
+          "step": 4,
+          "tool": "hotel_website_audit",
+          "status": "ok",
+          "durationMs": 149,
+          "summary": "Audited botiotel.com: no direct booking engine, 18 languages, instant contact present, est. €50,376/yr OTA leak."
+        },
+        {
+          "step": 5,
+          "tool": "structured_brief_synthesizer",
+          "status": "ok",
+          "durationMs": 3048,
+          "summary": "Synthesized structured JSON brief via Gemini (gemini-3.5-flash-lite; 4 findings, 8 cited sources, confidence 95/100)."
+        }
+      ],
+      "summarySnapshot": {
+        "slug": "boti-butik-hotel-2933a2",
+        "cached": false,
+        "needsDisambiguation": false,
+        "confidenceScore": 95,
+        "citationCount": 8,
+        "httpsUpgradeRate": 100,
+        "recoveryStatus": null,
+        "bookingEngineStatus": "not_detected",
+        "otaLeakStatus": "estimated",
+        "rooms": 16
+      }
+    },
+    {
+      "id": "TR-01",
+      "category": "travel_research",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "travel_research",
+      "query": "Bodrum butik otel yaz sezonu talep ve direkt rezervasyon trendleri",
+      "status": "passed",
+      "recoveryStatus": null,
+      "failoverRecovered": false,
+      "durationMs": 11060,
+      "metrics": {
+        "toolSelection": {
+          "passed": true,
+          "failures": [],
+          "failoverRecovered": false,
+          "recoveryStatus": null
+        },
+        "schema": {
+          "passed": true,
+          "failures": []
+        },
+        "citations": {
+          "applicable": true,
+          "passed": true,
+          "citationCount": 9,
+          "httpsCount": 9,
+          "validUrlCount": 9,
+          "httpsUpgradeRate": 100,
+          "duplicateCount": 0,
+          "invalidUrlCount": 0,
+          "failures": []
+        },
+        "consistency": {
+          "passed": true,
+          "failures": [],
+          "detectedRoomCounts": []
+        },
+        "failover": {
+          "applicable": false,
+          "passed": true,
+          "failures": []
+        },
+        "secretSafe": true
+      },
+      "failures": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "planner",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Planned market-level travel research for \"Bodrum butik otel yaz sezonu talep ve direkt rezervasyon trendleri\" (live web search + aggregate Places benchmarks; single-hotel audit skipped)."
+        },
+        {
+          "step": 2,
+          "tool": "live_web_search",
+          "status": "ok",
+          "durationMs": 3009,
+          "summary": "Retrieved 6 live web citations via Tavily (tavily-basic)."
+        },
+        {
+          "step": 3,
+          "tool": "google_places_lookup",
+          "status": "ok",
+          "durationMs": 494,
+          "summary": "Retrieved 5 comparable properties for market benchmarks (avg 4.52★, median 239 reviews)."
+        },
+        {
+          "step": 4,
+          "tool": "hotel_website_audit",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": "Skipped single-property website audit and OTA commission leak calculation in travel_research mode."
+        },
+        {
+          "step": 5,
+          "tool": "structured_brief_synthesizer",
+          "status": "ok",
+          "durationMs": 7144,
+          "summary": "Synthesized structured JSON brief via Gemini (gemini-3.5-flash-lite; 4 findings, 9 cited sources, confidence 95/100)."
+        }
+      ],
+      "summarySnapshot": {
+        "slug": "bodrum-butik-otel-yaz-sezonu-talep-ve-direkt-rez-bcc303",
+        "cached": false,
+        "needsDisambiguation": false,
+        "confidenceScore": 95,
+        "citationCount": 9,
+        "httpsUpgradeRate": 100,
+        "recoveryStatus": null,
+        "bookingEngineStatus": null,
+        "otaLeakStatus": null,
+        "rooms": null
+      }
+    },
+    {
+      "id": "HA-02",
+      "category": "hotel_audit",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Hôtel La Pérouse Nice",
+      "status": "passed",
+      "recoveryStatus": null,
+      "failoverRecovered": false,
+      "durationMs": 15150,
+      "metrics": {
+        "toolSelection": {
+          "passed": true,
+          "failures": [],
+          "failoverRecovered": false,
+          "recoveryStatus": null
+        },
+        "schema": {
+          "passed": true,
+          "failures": []
+        },
+        "citations": {
+          "applicable": true,
+          "passed": true,
+          "citationCount": 8,
+          "httpsCount": 8,
+          "validUrlCount": 8,
+          "httpsUpgradeRate": 100,
+          "duplicateCount": 0,
+          "invalidUrlCount": 0,
+          "failures": []
+        },
+        "consistency": {
+          "passed": true,
+          "failures": [],
+          "detectedRoomCounts": [
+            34
+          ]
+        },
+        "failover": {
+          "applicable": false,
+          "passed": true,
+          "failures": []
+        },
+        "secretSafe": true
+      },
+      "failures": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "planner",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Planned 4-tool hotel audit for \"Hôtel La Pérouse Nice\"."
+        },
+        {
+          "step": 2,
+          "tool": "google_places_lookup",
+          "status": "ok",
+          "durationMs": 481,
+          "summary": "Matched \"La Pérouse\" (4.4★, 704 reviews) with official website (100% name match)."
+        },
+        {
+          "step": 3,
+          "tool": "live_web_search",
+          "status": "ok",
+          "durationMs": 3583,
+          "summary": "Retrieved 6 live web citations via Tavily (tavily-basic)."
+        },
+        {
+          "step": 4,
+          "tool": "hotel_website_audit",
+          "status": "ok",
+          "durationMs": 922,
+          "summary": "Audited hotel-la-perouse.com: no direct booking engine, 1 language, no WhatsApp/live chat, est. €316,056/yr OTA leak."
+        },
+        {
+          "step": 5,
+          "tool": "structured_brief_synthesizer",
+          "status": "ok",
+          "durationMs": 9558,
+          "summary": "Synthesized structured JSON brief via Gemini (gemini-3.5-flash-lite; 4 findings, 8 cited sources, confidence 95/100)."
+        }
+      ],
+      "summarySnapshot": {
+        "slug": "la-perouse-fc674a",
+        "cached": false,
+        "needsDisambiguation": false,
+        "confidenceScore": 95,
+        "citationCount": 8,
+        "httpsUpgradeRate": 100,
+        "recoveryStatus": null,
+        "bookingEngineStatus": "not_detected",
+        "otaLeakStatus": "estimated",
+        "rooms": 34
+      }
+    },
+    {
+      "id": "TR-02",
+      "category": "travel_research",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "travel_research",
+      "query": "Tendances demande hôtels boutiques Nice Côte d'Azur et réservations directes",
+      "status": "passed",
+      "recoveryStatus": null,
+      "failoverRecovered": false,
+      "durationMs": 17981,
+      "metrics": {
+        "toolSelection": {
+          "passed": true,
+          "failures": [],
+          "failoverRecovered": false,
+          "recoveryStatus": null
+        },
+        "schema": {
+          "passed": true,
+          "failures": []
+        },
+        "citations": {
+          "applicable": true,
+          "passed": true,
+          "citationCount": 9,
+          "httpsCount": 9,
+          "validUrlCount": 9,
+          "httpsUpgradeRate": 100,
+          "duplicateCount": 0,
+          "invalidUrlCount": 0,
+          "failures": []
+        },
+        "consistency": {
+          "passed": true,
+          "failures": [],
+          "detectedRoomCounts": []
+        },
+        "failover": {
+          "applicable": false,
+          "passed": true,
+          "failures": []
+        },
+        "secretSafe": true
+      },
+      "failures": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "planner",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Planned market-level travel research for \"Tendances demande hôtels boutiques Nice Côte d'Azur et réservations directes\" (live web search + aggregate Places benchmarks; single-hotel audit skipped)."
+        },
+        {
+          "step": 2,
+          "tool": "live_web_search",
+          "status": "ok",
+          "durationMs": 1984,
+          "summary": "Retrieved 6 live web citations via Tavily (tavily-basic)."
+        },
+        {
+          "step": 3,
+          "tool": "google_places_lookup",
+          "status": "ok",
+          "durationMs": 972,
+          "summary": "Retrieved 5 comparable properties for market benchmarks (avg 4.52★, median 878 reviews)."
+        },
+        {
+          "step": 4,
+          "tool": "hotel_website_audit",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": "Skipped single-property website audit and OTA commission leak calculation in travel_research mode."
+        },
+        {
+          "step": 5,
+          "tool": "structured_brief_synthesizer",
+          "status": "ok",
+          "durationMs": 14657,
+          "summary": "Synthesized structured JSON brief via Groq (openai/gpt-oss-20b; fallback after gemini-3.5-flash-lite: HTTP 503 This model is currently experiencing high demand. Spikes; gemini-3.8-flash: timeout; 5 findings, 9 cited sources, confidence 92/100)."
+        }
+      ],
+      "summarySnapshot": {
+        "slug": "tendances-demande-hotels-boutiques-nice-cote-d-a-407611",
+        "cached": false,
+        "needsDisambiguation": false,
+        "confidenceScore": 92,
+        "citationCount": 9,
+        "httpsUpgradeRate": 100,
+        "recoveryStatus": null,
+        "bookingEngineStatus": null,
+        "otaLeakStatus": null,
+        "rooms": null
+      }
+    },
+    {
+      "id": "HA-03",
+      "category": "hotel_audit",
+      "market": "Marrakech, Morocco",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Riad Dar Anika, Marrakech",
+      "status": "passed",
+      "recoveryStatus": null,
+      "failoverRecovered": false,
+      "durationMs": 19174,
+      "metrics": {
+        "toolSelection": {
+          "passed": true,
+          "failures": [],
+          "failoverRecovered": false,
+          "recoveryStatus": null
+        },
+        "schema": {
+          "passed": true,
+          "failures": []
+        },
+        "citations": {
+          "applicable": true,
+          "passed": true,
+          "citationCount": 8,
+          "httpsCount": 8,
+          "validUrlCount": 8,
+          "httpsUpgradeRate": 100,
+          "duplicateCount": 0,
+          "invalidUrlCount": 0,
+          "failures": []
+        },
+        "consistency": {
+          "passed": true,
+          "failures": [],
+          "detectedRoomCounts": [
+            12
+          ]
+        },
+        "failover": {
+          "applicable": false,
+          "passed": true,
+          "failures": []
+        },
+        "secretSafe": true
+      },
+      "failures": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "planner",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Planned 4-tool hotel audit for \"Riad Dar Anika, Marrakech\"."
+        },
+        {
+          "step": 2,
+          "tool": "google_places_lookup",
+          "status": "ok",
+          "durationMs": 562,
+          "summary": "Matched \"Riad Dar Anika\" (4.6★, 575 reviews) with official website (100% name match)."
+        },
+        {
+          "step": 3,
+          "tool": "live_web_search",
+          "status": "ok",
+          "durationMs": 2469,
+          "summary": "Retrieved 6 live web citations via Tavily (tavily-basic)."
+        },
+        {
+          "step": 4,
+          "tool": "hotel_website_audit",
+          "status": "ok",
+          "durationMs": 1112,
+          "summary": "Audited riadanika.com: direct booking engine detected, 1 language, instant contact present, est. €67,824/yr OTA leak."
+        },
+        {
+          "step": 5,
+          "tool": "structured_brief_synthesizer",
+          "status": "ok",
+          "durationMs": 14663,
+          "summary": "Synthesized structured JSON brief via Groq (openai/gpt-oss-20b; fallback after gemini-3.5-flash-lite: HTTP 503 This model is currently experiencing high demand. Spikes; gemini-3.8-flash: timeout; 5 findings, 8 cited sources, confidence 92/100)."
+        }
+      ],
+      "summarySnapshot": {
+        "slug": "riad-dar-anika-9d4492",
+        "cached": false,
+        "needsDisambiguation": false,
+        "confidenceScore": 92,
+        "citationCount": 8,
+        "httpsUpgradeRate": 100,
+        "recoveryStatus": null,
+        "bookingEngineStatus": "detected",
+        "otaLeakStatus": "estimated",
+        "rooms": 12
+      }
+    },
+    {
+      "id": "DA-01",
+      "category": "disambiguation",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "hotel_audit",
+      "query": "BOTI HOTEL",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "HA-04",
+      "category": "hotel_audit",
+      "market": "Limassol, Cyprus",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Alasia Boutique Hotel, Limassol",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "TR-03",
+      "category": "travel_research",
+      "market": "Marrakech, Morocco",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Marrakech boutique riad occupancy seasonality and OTA commission benchmarks",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "AG-01",
+      "category": "audit_guards",
+      "market": "Limassol, Cyprus",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "City of Dreams Mediterranean Resort & Casino, Limassol",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "HA-05",
+      "category": "hotel_audit",
+      "market": "Positano, Italy",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Hotel Villa Franca, Positano",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "TR-04",
+      "category": "travel_research",
+      "market": "Positano, Italy",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Positano and Amalfi Coast luxury boutique hotel ADR trends and WhatsApp guest expectations",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "DA-02",
+      "category": "disambiguation",
+      "market": "Limassol, Cyprus",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Blue Horizon Boutique Hotel, Limassol",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "AG-02",
+      "category": "audit_guards",
+      "market": "Bodrum, Turkey",
+      "language": "tr",
+      "mode": "hotel_audit",
+      "query": "Lujo Hotel Bodrum Resort",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "HA-06",
+      "category": "hotel_audit",
+      "market": "Kyoto, Japan",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Ryokan Kuraku, Kyoto",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "TR-05",
+      "category": "travel_research",
+      "market": "Kyoto, Japan",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Kyoto independent ryokan and boutique hotel international demand and direct booking share",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "DA-03",
+      "category": "disambiguation",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Hôtel Soleil",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "AG-03",
+      "category": "audit_guards",
+      "market": "Marrakech, Morocco",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "La Sultana Marrakech",
+      "status": "skipped",
+      "offlineVerified": false,
+      "skipReason": "Skipped due to --limit=5.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "CF-01",
+      "category": "chaos_failover",
+      "market": "Bodrum, Turkey",
+      "language": "en",
+      "mode": "travel_research",
+      "query": "Bodrum Aegean luxury boutique hotel summer ADR and direct booking share",
+      "status": "skipped",
+      "offlineVerified": true,
+      "skipReason": "Chaos fault injection is offline-verified; skipped cleanly in live mode.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "CF-02",
+      "category": "chaos_failover",
+      "market": "Nice, France",
+      "language": "fr",
+      "mode": "hotel_audit",
+      "query": "Hôtel Le Saint-Paul, Nice",
+      "status": "skipped",
+      "offlineVerified": true,
+      "skipReason": "Chaos fault injection is offline-verified; skipped cleanly in live mode.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    },
+    {
+      "id": "CF-03",
+      "category": "chaos_failover",
+      "market": "Kyoto, Japan",
+      "language": "en",
+      "mode": "hotel_audit",
+      "query": "Hoshinoya Kyoto Resort",
+      "status": "skipped",
+      "offlineVerified": true,
+      "skipReason": "Chaos fault injection is offline-verified; skipped cleanly in live mode.",
+      "durationMs": 0,
+      "metrics": null,
+      "failures": [],
+      "trace": []
+    }
+  ]
+}
